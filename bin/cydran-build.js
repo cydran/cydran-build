@@ -3,72 +3,6 @@
 const path = require("path");
 const fs = require("fs");
 
-class StartTask {
-
-	constructor(config) {
-		this.config = requireNotNull(config, "config");
-	}
-
-	run() {
-		console.log("Start Task run");
-		console.log(this.config);
-	}
-
-}
-
-class CleanTask {
-
-	constructor(config) {
-		this.config = requireNotNull(config, "config");
-	}
-
-	run() {
-		const distPath = path.resolve(this.config.env.rootPath, this.config.common.distDirectory);
-		console.log("Would have removed: " + distPath);
-		console.log("Clean task ran");
-		console.log(this.config);
-	}
-
-}
-
-class BuildTask {
-
-	run() {
-		console.log("Build Task run");
-	}
-
-}
-
-class TestTask {
-
-	run() {
-		console.log("test Task run");
-	}
-
-}
-
-class EjectTask {
-
-	run() {
-		console.log("Not yet implemented");
-
-		// TODO - Implement
-		// Copy cydran-build.js to [project]/scripts/cydran-build.js
-		// Update scripts in package.json
-		// Add dev dependencies
-		// Run npm install
-	}
-
-}
-
-class HelpTask {
-
-	run() {
-		console.log("Help Task run");
-	}
-
-}
-
 const defaultConfig = {
 	start: {
 		port: 8080,
@@ -86,15 +20,6 @@ const defaultConfig = {
 };
 
 const sections = ["start","build", "clean", "test", "eject", "help", "common"];
-
-const tasks = {
-	"start": StartTask,
-	"build": BuildTask,
-	"clean": CleanTask,
-	"test": TestTask,
-	"eject": EjectTask,
-	"help": HelpTask
-};
 
 const rootPath = process.cwd();
 
@@ -161,6 +86,141 @@ function loadConfig() {
 	return result;
 }
 
+function separator() {
+	console.log("------------------------------------------------------------------------------");
+}
+
+function blankLine() {
+	console.log();
+}
+
+class AbstractTask {
+
+	constructor(name) {
+		this.name = requireNotNull(name, "name");
+	}
+
+	getConfig() {
+		return this.config;
+	}
+
+	setConfig(config) {
+		this.config = requireNotNull(config, "config");
+	}
+
+	run() {
+		separator();
+		console.log("Task " + this.name);
+		separator();
+		blankLine() 
+		this.execute();
+		blankLine() 
+	}
+
+	execute() {
+		// Intentionally do nothing by default
+	}
+
+	getDistPath() {
+		const distPath = path.resolve(this.getConfig().env.rootPath, this.getConfig().common.distDirectory);
+
+		return distPath;
+	}
+
+}
+
+class StartTask extends AbstractTask {
+
+	constructor() {
+		super("start");
+	}
+
+	execute() {
+		console.log("Start Task run");
+		console.log(this.getConfig());
+	}
+
+}
+
+class CleanTask extends AbstractTask {
+
+	constructor() {
+		super("clean");
+	}
+
+	execute() {
+		const distPath = this.getDistPath();
+		console.log("Removed: " + distPath);
+		fs.rmSync(distPath, { recursive: true, force: true});
+	}
+
+}
+
+class BuildTask extends AbstractTask {
+
+	constructor() {
+		super("build");
+	}
+
+	execute() {
+		const distPath = this.getDistPath();
+		console.log("Created: " + distPath);
+		fs.mkdirSync(distPath, {recursive: true});
+	}
+
+}
+
+class TestTask extends AbstractTask {
+
+	constructor() {
+		super("test");
+	}
+
+	execute() {
+		console.log("test Task run");
+	}
+
+}
+
+class EjectTask extends AbstractTask {
+
+	constructor() {
+		super("eject");
+	}
+
+	execute() {
+		console.log("Not yet implemented");
+
+		// TODO - Implement
+		// Copy cydran-build.js to [project]/scripts/cydran-build.js
+		// Update scripts in package.json
+		// Add dev dependencies
+		// Run npm install
+	}
+
+}
+
+class HelpTask extends AbstractTask {
+
+	constructor() {
+		super("help");
+	}
+
+	execute() {
+		console.log("Help Task run");
+	}
+
+}
+
+const tasks = {
+	"start": StartTask,
+	"build": BuildTask,
+	"clean": CleanTask,
+	"test": TestTask,
+	"eject": EjectTask,
+	"help": HelpTask
+};
+
 let taskClass = HelpTask;
 const taskName = process.argv.length == 3 ? process.argv[2] : "help";
 
@@ -170,7 +230,9 @@ if (tasks[taskName]) {
 
 const config = loadConfig();
 
-const task = new taskClass({
+const task = new taskClass();
+
+task.setConfig({
 	task: config[taskName],
 	common: config.common,
 	env: {
