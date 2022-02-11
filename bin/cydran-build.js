@@ -23,7 +23,7 @@ class CleanTask {
 	}
 
 	run() {
-		const distPath = path.resolve(this.config.global.rootPath, this.config.common.distDirectory);
+		const distPath = path.resolve(this.config.env.rootPath, this.config.common.distDirectory);
 		console.log("Would have removed: " + distPath);
 		console.log("Clean task ran");
 		console.log(this.config);
@@ -84,6 +84,8 @@ const defaultConfig = {
 		textFileExtensions: ["html", "htm", "md", "txt"]
 	}
 };
+
+const sections = ["start","build", "clean", "test", "eject", "help", "common"];
 
 const tasks = {
 	"start": StartTask,
@@ -150,18 +152,13 @@ function loadConfig() {
 	const packageJsonPath = path.resolve(rootPath, "package.json");
 	const packageJson = loadJson(packageJsonPath);
 	const packageJsonConfig = packageJson["cydran-build"];
+	const result = {};
 
-	return {
-		start: merge([defaultConfig.start, packageJsonConfig?.start]),
-		build: merge([defaultConfig.build, packageJsonConfig?.build]),
-		clean: merge([defaultConfig.build, packageJsonConfig?.clean]),
-		test: merge([defaultConfig.test, packageJsonConfig?.test]),
-		eject: merge([defaultConfig.eject, packageJsonConfig?.eject]),
-		help: merge([defaultConfig.help, packageJsonConfig?.help]),
-		common: merge([defaultConfig.common, packageJsonConfig?.common])
-	};
+	sections.forEach((value, index) => {
+		result[value] = merge([defaultConfig[value], packageJsonConfig[value]]);
+	});
 
-	return 
+	return result;
 }
 
 let taskClass = HelpTask;
@@ -176,7 +173,7 @@ const config = loadConfig();
 const task = new taskClass({
 	task: config[taskName],
 	common: config.common,
-	global: {
+	env: {
 		rootPath: rootPath
 	}
 });
