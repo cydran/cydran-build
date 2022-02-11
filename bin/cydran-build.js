@@ -110,7 +110,7 @@ class AbstractTask {
 
 	run() {
 		separator();
-		console.log("Task " + this.name);
+		console.log(this.name + " task");
 		separator();
 		blankLine() 
 		this.execute();
@@ -132,7 +132,7 @@ class AbstractTask {
 class StartTask extends AbstractTask {
 
 	constructor() {
-		super("start");
+		super("Start");
 	}
 
 	execute() {
@@ -145,7 +145,7 @@ class StartTask extends AbstractTask {
 class CleanTask extends AbstractTask {
 
 	constructor() {
-		super("clean");
+		super("Clean");
 	}
 
 	execute() {
@@ -159,7 +159,7 @@ class CleanTask extends AbstractTask {
 class BuildTask extends AbstractTask {
 
 	constructor() {
-		super("build");
+		super("Build");
 	}
 
 	execute() {
@@ -173,7 +173,7 @@ class BuildTask extends AbstractTask {
 class TestTask extends AbstractTask {
 
 	constructor() {
-		super("test");
+		super("Test");
 	}
 
 	execute() {
@@ -185,7 +185,7 @@ class TestTask extends AbstractTask {
 class EjectTask extends AbstractTask {
 
 	constructor() {
-		super("eject");
+		super("Eject");
 	}
 
 	execute() {
@@ -203,7 +203,7 @@ class EjectTask extends AbstractTask {
 class HelpTask extends AbstractTask {
 
 	constructor() {
-		super("help");
+		super("Help");
 	}
 
 	execute() {
