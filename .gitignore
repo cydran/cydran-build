@@ -1,0 +1,14 @@
+.project
+node_modules/
+dist/
+.settings/
+nbproject/
+.vscode/
+docs/
+.tm_properties
+.fusebox/
+.cache/*
+build/
+.nyc_output/
+coverage/
+*.tgz
