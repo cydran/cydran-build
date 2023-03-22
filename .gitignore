@@ -4,7 +4,6 @@ dist/
 .settings/
 nbproject/
 .vscode/
-docs/
 .tm_properties
 .fusebox/
 .cache/*
