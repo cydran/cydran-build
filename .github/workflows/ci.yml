@@ -1,0 +1,37 @@
+name: CI
+permissions:
+  contents: read
+on:
+  push:
+    branches:
+    - 'release/*'
+    - 'feature/*'
+    - 'bug/*'
+jobs:
+  build:
+    name: ${{ matrix.os }}, Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - { os: ubuntu-latest, node: '22' }
+        - { os: ubuntu-latest, node: '24' }
+        - { os: ubuntu-latest, node: '26' }
+        - { os: macos-latest, node: '26' }
+        - { os: windows-latest, node: '26' }
+    steps:
+    - uses: actions/checkout@v4
+    - name: Use Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node }}
+    - name: Install
+      run: npm ci
+    - name: Build
+      run: npm run build
+    - name: Test
+      run: npm test
+    - name: Check the packed package
+      run: npm run check-package

@@ -1,0 +1,8 @@
+node_modules/
+bin/
+coverage/
+*.tgz
+.npmrc
+.idea/
+.vscode/
+.DS_Store
