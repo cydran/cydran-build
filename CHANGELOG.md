@@ -1,8 +1,8 @@
 # Changelog
 
-## [0.1.0](https://github.com/cydran/cydran-build/releases/tag/v0.1.0) (unreleased)
+## [0.1.0](https://github.com/cydran/cydran-build/releases/tag/v0.1.0) (2026-12-08)
 
-In development on `release/0.1.0`. So far 1 pull request, closing 1 issue.
+1 pull request, closing 1 issue.
 
 The first release from this repository. `@cydran/build` was developed in the Cydran monorepo as `packages/build` and not published; this release is that tool as of cydran/cydran@2a52d97, unchanged except for its package metadata.
 
