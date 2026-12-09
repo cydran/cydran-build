@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/cydran/cydran-build/compare/v0.1.0...v0.2.0) (unreleased)
+
+In development on `release/0.2.0`. So far 1 pull request, closing 1 issue.
+
+### Build and CI
+
+- **Releases are published to npm with trusted publishing** ([#24](https://github.com/cydran/cydran-build/issues/24), PR [#25](https://github.com/cydran/cydran-build/pull/25)). The Deploy release workflow publishes with a short-lived token from GitHub instead of a stored npm token, and npm adds a provenance statement to each release.
+
+### Issues closed (1)
+
+[#24](https://github.com/cydran/cydran-build/issues/24)
+
 ## [0.1.0](https://github.com/cydran/cydran-build/releases/tag/v0.1.0) (2026-12-08)
 
 1 pull request, closing 1 issue.

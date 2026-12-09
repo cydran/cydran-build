@@ -1,6 +1,7 @@
 name: Deploy release
 permissions:
   contents: read
+  id-token: write
 on:
   push:
     tags:
@@ -22,9 +23,5 @@ jobs:
         run: |
           npm run build
           npm test
-      - name: Setup NPM config
-        run: echo //registry.npmjs.org/:_authToken=${NPM_TOKEN} > .npmrc
-        env:
-          NPM_TOKEN: ${{ secrets.ACTION_NPM_DEPLOY_TOKEN }}
       - name: Deploy to NPM
         run: npm publish
