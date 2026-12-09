@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/cydran/cydran-build/compare/v0.2.0...v0.3.0) (2026-12-09)
+
+1 pull request, closing 1 issue.
+
+### Fixes
+
+- **The tool works next to a package's own TypeScript 7** ([#30](https://github.com/cydran/cydran-build/issues/30), PR [#31](https://github.com/cydran/cydran-build/pull/31)). In a package with its own TypeScript 7, every task failed, `clean` included, because some of the tool's dependencies loaded that TypeScript, which has no JavaScript API. The tool now makes its dependencies load its own TypeScript. CI checks the packed tool in a package with TypeScript 7 as well.
+
+### Issues closed (1)
+
+[#30](https://github.com/cydran/cydran-build/issues/30)
+
 ## [0.2.0](https://github.com/cydran/cydran-build/compare/v0.1.0...v0.2.0) (2026-12-09)
 
 1 pull request, closing 1 issue.
