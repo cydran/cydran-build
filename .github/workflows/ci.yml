@@ -29,6 +29,8 @@ jobs:
         node-version: ${{ matrix.node }}
     - name: Install
       run: npm ci
+    - name: Check dependency versions
+      run: npm run check-dependencies
     - name: Build
       run: npm run build
     - name: Test

@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/cydran/cydran-build/compare/v0.3.0...v0.4.0) (2026-12-10)
+
+1 pull request, closing 1 issue.
+
+### Fixes
+
+- **ESLint no longer reports false errors when the tool is installed from npm** ([#33](https://github.com/cydran/cydran-build/issues/33), PR [#34](https://github.com/cydran/cydran-build/pull/34)). Two of the tool's ESLint packages were declared as version ranges, so a package installing the tool got newer versions of them next to an older plugin, and the mix reported false errors. All of the tool's dependencies are now exact versions, and CI fails if one isn't.
+
+### Issues closed (1)
+
+[#33](https://github.com/cydran/cydran-build/issues/33)
+
 ## [0.3.0](https://github.com/cydran/cydran-build/compare/v0.2.0...v0.3.0) (2026-12-09)
 
 1 pull request, closing 1 issue.
