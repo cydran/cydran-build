@@ -14,7 +14,8 @@
 		"placeholder": "npx rimraf --glob bin && npx shx mkdir -p bin && npx shx cp conf/placeholder.js bin/index.js && npx shx chmod +x bin/index.js",
 		"prepare": "npx shx test -e bin/index.js || npm run placeholder",
 		"prepack": "npm run build",
-		"check-package": "node scripts/check-package.mjs"
+		"check-package": "node scripts/check-package.mjs",
+		"check-dependencies": "node scripts/check-dependencies.mjs"
 	},
 	"bin": {
 		"@cydran/build": "bin/index.js"
@@ -45,7 +46,7 @@
 		"@jest/globals": "29.7.0",
 		"@types/jest": "29.5.14",
 		"@typescript-eslint/eslint-plugin": "8.31.1",
-		"@typescript-eslint/parser": "^8.31.1",
+		"@typescript-eslint/parser": "8.31.1",
 		"dependency-cruiser": "17.2.0",
 		"dts-bundle-generator": "9.5.1",
 		"esbuild-wasm": "0.23.1",
@@ -60,7 +61,7 @@
 		"ts-jest": "29.2.5",
 		"typedoc": "0.26.7",
 		"typescript": "5.6.2",
-		"typescript-eslint": "^8.31.1"
+		"typescript-eslint": "8.31.1"
 	},
 	"devDependencies": {
 		"shx": "0.4.0"
