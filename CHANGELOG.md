@@ -1,8 +1,8 @@
 # Changelog
 
-## [0.4.0](https://github.com/cydran/cydran-build/compare/v0.3.0...v0.4.0) (unreleased)
+## [0.4.0](https://github.com/cydran/cydran-build/compare/v0.3.0...v0.4.0) (2026-12-10)
 
-In development on `release/0.4.0`. So far 1 pull request, closing 1 issue.
+1 pull request, closing 1 issue.
 
 ### Fixes
 
