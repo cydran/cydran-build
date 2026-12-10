@@ -1,6 +1,10 @@
 # Changelog
 
-## [0.4.0](https://github.com/cydran/cydran-build/compare/v0.3.0...v0.4.0) (2026-12-10)
+## [0.5.0](https://github.com/cydran/cydran-build/compare/v0.4.0...v0.5.0) (unreleased)
+
+In development on `release/0.5.0`. No pull requests have been merged yet.
+
+## [0.4.0](https://github.com/cydran/cydran-build/compare/v0.3.0...v0.4.0) (2026-12-10 UTC)
 
 1 pull request, closing 1 issue.
 
@@ -12,7 +16,7 @@
 
 [#33](https://github.com/cydran/cydran-build/issues/33)
 
-## [0.3.0](https://github.com/cydran/cydran-build/compare/v0.2.0...v0.3.0) (2026-12-09)
+## [0.3.0](https://github.com/cydran/cydran-build/compare/v0.2.0...v0.3.0) (2026-12-09 UTC)
 
 1 pull request, closing 1 issue.
 
@@ -24,7 +28,7 @@
 
 [#30](https://github.com/cydran/cydran-build/issues/30)
 
-## [0.2.0](https://github.com/cydran/cydran-build/compare/v0.1.0...v0.2.0) (2026-12-09)
+## [0.2.0](https://github.com/cydran/cydran-build/compare/v0.1.0...v0.2.0) (2026-12-09 UTC)
 
 1 pull request, closing 1 issue.
 
@@ -36,7 +40,7 @@
 
 [#24](https://github.com/cydran/cydran-build/issues/24)
 
-## [0.1.0](https://github.com/cydran/cydran-build/releases/tag/v0.1.0) (2026-12-08)
+## [0.1.0](https://github.com/cydran/cydran-build/releases/tag/v0.1.0) (2026-12-09 UTC)
 
 1 pull request, closing 1 issue.
 
